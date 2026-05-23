@@ -85,9 +85,9 @@ if(isset($_POST['upload']))
 {
 
 $xmlfile    = $_FILES['file']['tmp_name'];
-libxml_disable_entity_loader (false);
+libxml_disable_entity_loader (true);
 
-$crew= simplexml_load_file($xmlfile, 'SimpleXMLElement', LIBXML_NOENT) or die("Cannot create XML object");
+$crew= simplexml_load_file($xmlfile, 'SimpleXMLElement', LIBXML_NOWARNING) or die("Cannot create XML object");
 
 
 $crewList  = '<h2 align="center">White Beard Pirate crew members</h2>';
